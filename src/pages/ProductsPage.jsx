@@ -19,9 +19,13 @@ function ProductsPage() {
   const [totalPages, setTotalPages] = useState(1);
 
   const fetchCategories = async () => {
+  try {
     const res = await api.get("/frontend/categories");
     setCategories(res.data?.product_categories ?? []);
-  };
+  } catch (error) {
+    console.error("Failed to fetch categories", error);
+  }
+};
 
   const fetchProducts = useCallback(async () => {
     try {
